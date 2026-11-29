@@ -1,3 +1,12 @@
+-- Vault関連のパスはPCごとに環境変数で指定する。既定値は持たず、未設定ならエラーにする。
+local function required_env(name)
+  local value = os.getenv(name)
+  if value == nil or value == "" then
+    error(name .. " environment variable is not set")
+  end
+  return value
+end
+
 return {
   "epwalsh/obsidian.nvim",
   version = "*", -- recommended, use latest release instead of latest commit
@@ -53,25 +62,23 @@ return {
     workspaces = {
       {
         name = "personal",
-        path = os.getenv("OBSIDIAN_VAULT_PATH") or error("OBSIDIAN_VAULT_PATH environment variable is not set"),
+        path = required_env("OBSIDIAN_VAULT_PATH"),
         overrides = {
           daily_notes = {
-            -- Vault内の相対パス。PCごとに環境変数で上書きできる。
-            folder = os.getenv("OBSIDIAN_DAILY_NOTES_FOLDER") or "Journal/Daily",
-            -- 年フォルダ配下（Journal/Daily/2026/2026-11-03.md）に作る。
+            -- Vault内の相対パス。
+            folder = required_env("OBSIDIAN_DAILY_NOTES_FOLDER"),
+            -- 日次フォルダの下の年フォルダ（2026/2026-11-03.md）に作る。
             date_format = "%Y/%Y-%m-%d",
-            template = "DailyNoteTemplate.md",
+            -- テンプレートフォルダ内のファイル名。
+            template = required_env("OBSIDIAN_DAILY_NOTES_TEMPLATE"),
           },
         },
       },
-      -- {
-      --   name = "work",
-      --   path = "~/vaults/work",
-      -- },
     },
 
     templates = {
-      folder = "Config/Templates",
+      -- Vault内の相対パス。
+      folder = required_env("OBSIDIAN_TEMPLATES_FOLDER"),
       date_format = "%Y-%m-%d",
       time_format = "%H:%M",
     },
