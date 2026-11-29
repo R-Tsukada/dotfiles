@@ -75,15 +75,17 @@ lazy.nvim を使用。`lua/config/lazy.lua` でブートストラップし、`lu
 - `neotest.lib.subprocess` を無効化して親プロセスで確実に処理
 
 ### Obsidian Vault
-`OBSIDIAN_VAULT_PATH` 環境変数が必須。未設定だと起動時にエラーが出る。
+Vault関連のパスは既定値を持たず、すべて環境変数で指定する。パスの変数が未設定か空文字だと起動時にエラーが出る。
 
 | 環境変数 | 用途・既定値 |
 | --- | --- |
-| `OBSIDIAN_VAULT_PATH` | 必須。Vaultのパス |
-| `OBSIDIAN_DAILY_NOTES_FOLDER` | Vault内の日次ノートフォルダ。既定は`Journal/Daily`。ノートはその下の年フォルダ（`2026/2026-11-03.md`） |
+| `OBSIDIAN_VAULT_PATH` | 必須。Vaultの絶対パス |
+| `OBSIDIAN_DAILY_NOTES_FOLDER` | 必須。Vault内の日次ノートフォルダ。ノートはその下の年フォルダ（`2026/2026-11-03.md`） |
+| `OBSIDIAN_TEMPLATES_FOLDER` | 必須。Vault内のテンプレートフォルダ |
+| `OBSIDIAN_DAILY_NOTES_TEMPLATE` | 必須。テンプレートフォルダ内の日次ノートテンプレートのファイル名 |
 | `OBSIDIAN_CAPTURE_HEADING` | メモ挿入先。既定は`## Diary`。空文字なら末尾に追記 |
 
-PC固有のVault絶対パスを設定に埋め込まないでください。旧`valut_cloud/Daily`は使いません。テンプレートは`Config/Templates/DailyNoteTemplate.md`です。通常の新規・抽出ノートは、タイトルにサブフォルダを指定しない限りVault直下です。ノートIDにはタイトルを使い、タイトルなしの場合は時刻に基づく値です。ノート選択はTelescopeです。
+Vaultの絶対パスやVault内のフォルダ名を設定に埋め込まないでください（他のPCでも共有するため）。通常の新規・抽出ノートは、タイトルにサブフォルダを指定しない限りVault直下です。ノートIDにはタイトルを使い、タイトルなしの場合は時刻に基づく値です。ノート選択はTelescopeです。
 
 `Space ot/oy/om`で今日・昨日・明日、`Space ob/ol/oc`でバックリンク・リンク一覧・チェック切替。選択モードの`Space ol/on`はリンク作成・ノート抽出です。
 

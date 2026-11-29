@@ -336,11 +336,15 @@ AI連携は[claudecode.nvim](https://github.com/coder/claudecode.nvim)を使用�
 
 行全体を抽出する場合は `V` → `j` / `k` で選択して `Space on` を押します。obsidian.nvim v3.9.0の行単位選択で発生する列位置エラーは、`config.obsidian-selection`で補正しています。
 
-Vaultは環境変数 `OBSIDIAN_VAULT_PATH` で指定します。この変数が未設定だとプラグイン設定の読み込みでエラーになります。
+Vault関連のパスはdotfilesに書かず、すべて環境変数で指定します。既定値はありません。どれか1つでも未設定か空文字なら、プラグイン設定の読み込みでエラーになります。
 
-- デイリーノートの保存先：`OBSIDIAN_DAILY_NOTES_FOLDER`。未設定時は `Journal/Daily`。実際のノートはその下の年フォルダ（`Journal/Daily/2026/2026-11-03.md`）に作成
-- デイリーノートのテンプレート：`DailyNoteTemplate.md`
-- テンプレートフォルダ：`Config/Templates`
+| 環境変数 | 内容 |
+| --- | --- |
+| `OBSIDIAN_VAULT_PATH` | Vaultの絶対パス |
+| `OBSIDIAN_DAILY_NOTES_FOLDER` | デイリーノートのフォルダ（Vault内の相対パス）。ノートはその下の年フォルダ（`2026/2026-11-03.md`）に作成 |
+| `OBSIDIAN_TEMPLATES_FOLDER` | テンプレートフォルダ（Vault内の相対パス） |
+| `OBSIDIAN_DAILY_NOTES_TEMPLATE` | デイリーノートのテンプレート（テンプレートフォルダ内のファイル名） |
+
 - 新規・抽出ノートの保存先：Vaultのルート（タイトルにサブフォルダを明示した場合を除く）。デイリーノートは上記Dailyフォルダ
 - ノートID：タイトル指定時はタイトル、未指定時はタイムスタンプ
 - ノート選択UI：Telescope
@@ -357,14 +361,16 @@ aliases:
   - アジャイル品質パターン
 ```
 
-複数のPCで使う場合は、各PCのシェル設定でVaultの絶対パスと日次ノート用のVault内相対パスを設定します。たとえばzshでは次のように設定します。
+複数のPCで使う場合は、各PCのシェル設定で上の環境変数を設定します。たとえばiCloudのVaultをmacOSのzshで使う場合は次のようになります。
 
 ```zsh
-export OBSIDIAN_VAULT_PATH="/Users/あなたの名前/…/valut"
+export OBSIDIAN_VAULT_PATH="$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/<Vault名>"
 export OBSIDIAN_DAILY_NOTES_FOLDER="Journal/Daily"
+export OBSIDIAN_TEMPLATES_FOLDER="Config/Templates"
+export OBSIDIAN_DAILY_NOTES_TEMPLATE="DailyNoteTemplate.md"
 ```
 
-`OBSIDIAN_DAILY_NOTES_FOLDER` はVaultからの相対パスです。Vaultの場所だけがPCごとに違うなら、`OBSIDIAN_VAULT_PATH` だけを変更すれば同じ設定を共有できます。設定を変更した後は、新しいターミナルを開いてからNvimを起動します。
+Obsidianアプリ側の設定（`.obsidian/daily-notes.json`の`folder`・`template`）と同じ値にそろえます。設定を変更した後は、新しいターミナルを開いてからNvimを起動します。
 
 ## 別PCでTreesitterの設定読み込みに失敗する場合
 
